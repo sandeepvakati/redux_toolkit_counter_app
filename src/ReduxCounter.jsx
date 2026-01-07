@@ -1,5 +1,6 @@
 import { useSelector,useDispatch } from "react-redux";
 import { increment,decrement,reset } from "./store/Slices/ReduxCounterSlice";
+import "./ReduxCounter.css";
 function ReduxCounter(){
     const value = useSelector((state)=>state.ReduxCounter.count)
     const action = useSelector((state)=>state.ReduxCounter.performedAction);
@@ -14,20 +15,35 @@ function ReduxCounter(){
         dispatch(decrement("Decreased Value"));
     }
         return(
-            <>
-                <h1>Redux Counter Component</h1>
-                <h1 style={{fontSize:"100px",textAlign:"center"}}>
-                    {value}
-                </h1>
-                <h3 style={{textAlign:"center"}}>
-                    performedAction: {action}
-                </h3>
-                <div style={{display:"flex",justifyContent:"center",gap:"20px"}}>
-                <button onClick={()=>increaseValue()}>increment</button>
-                <button onClick={()=>resetValue()}>reset</button>
-                <button onClick={()=>decrementValue()}>decrement</button>
+            <div className="counter-container">
+                <div className="counter-card">
+                    <h1 className="component-title">Redux Counter</h1>
+                    
+                    <div className="counter-display">
+                        <span className="counter-value">{value}</span>
+                    </div>
+                    
+                    <div className="action-display">
+                        <p className="action-label">Last Action:</p>
+                        <p className="action-text">{action || "No action yet"}</p>
+                    </div>
+                    
+                    <div className="button-group">
+                        <button className="btn btn-decrement" onClick={()=>decrementValue()}>
+                            <span className="btn-symbol">−</span>
+                            <span>Decrement</span>
+                        </button>
+                        <button className="btn btn-reset" onClick={()=>resetValue()}>
+                            <span className="btn-symbol">↻</span>
+                            <span>Reset</span>
+                        </button>
+                        <button className="btn btn-increment" onClick={()=>increaseValue()}>
+                            <span className="btn-symbol">+</span>
+                            <span>Increment</span>
+                        </button>
+                    </div>
                 </div>
-            </>
+            </div>
         )
 }
 export default ReduxCounter;

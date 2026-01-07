@@ -1,0 +1,13 @@
+.app-container {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.app-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  letter-spacing: 1px;
+}

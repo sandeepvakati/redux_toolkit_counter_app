@@ -5,10 +5,12 @@ function App() {
 
   return (
     <>
-      <h5>
-        Redux Counter Application
-      </h5>
-      <ReduxCounter />
+      <div className="app-container">
+        <h5 className="app-title">
+          Redux Counter Application
+        </h5>
+        <ReduxCounter />
+      </div>
     </>
    
   )
